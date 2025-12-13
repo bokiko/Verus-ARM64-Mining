@@ -1,60 +1,53 @@
-# Verus Mining Setup Guide for ARM64 Devices
+<div align="center">
 
-Complete step-by-step guide to set up Verus (VRSC) cryptocurrency mining on ARM64 single board computers with Rockchip RK3588/RK3588S chips.
+# Verus ARM64 Mining
 
-## Table of Contents
+<h3>Complete setup guide for mining Verus (VRSC) on ARM64 single board computers.</h3>
 
-1. [What You Need](#what-you-need)
-2. [Compatible Devices](#compatible-devices)
-3. [Download Ubuntu Image](#download-ubuntu-image)
-4. [Install Ubuntu](#install-ubuntu)
-5. [Initial System Setup](#initial-system-setup)
-6. [Install Mining Software](#install-mining-software)
-7. [Configure Your Miner](#configure-your-miner)
-8. [Test Your Miner](#test-your-miner)
-9. [Setup Auto-Start](#setup-auto-start)
-10. [Monitoring Your Miner](#monitoring-your-miner)
-11. [Troubleshooting](#troubleshooting)
-12. [Useful Commands](#useful-commands)
+<p>
+  <img src="https://img.shields.io/badge/Platform-ARM64-blue?style=for-the-badge" alt="ARM64" />
+  <img src="https://img.shields.io/badge/Coin-Verus-3165D4?style=for-the-badge" alt="Verus" />
+  <img src="https://img.shields.io/badge/Chipset-RK3588-green?style=for-the-badge" alt="RK3588" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/OS-Ubuntu-E95420" alt="Ubuntu" />
+  <img src="https://img.shields.io/badge/Type-Guide-blue" alt="Guide" />
+</p>
+
+</div>
 
 ---
 
-## What You Need
+## What is This?
 
-Before starting, make sure you have:
+A step-by-step guide to set up **Verus (VRSC)** cryptocurrency mining on ARM64 single board computers with Rockchip RK3588/RK3588S chips. Turn your low-power ARM device into a mining node.
 
-### Hardware Requirements
-- **ARM64 device** with RK3588/RK3588S chipset
-- **RAM**: Minimum 4GB (8GB+ recommended)
-- **Storage**: MicroSD card 32GB or larger
-- **Power Supply**: Quality 5V/3A adapter (very important!)
-- **Network**: Ethernet cable or WiFi
-- **Cooling**: Heatsink recommended
+---
 
-### Software Requirements
-- Computer to flash SD card
-- [Balena Etcher](https://www.balena.io/etcher/) for flashing
-- Your Verus wallet address
-- Mining pool of choice
+## Who is This For?
 
-⚠️ **Important**: Use a quality power supply! Cheap adapters cause random reboots and mining failures.
+| User Type | Use Case |
+|-----------|----------|
+| **Crypto Miners** | Looking for energy-efficient mining solutions |
+| **SBC Enthusiasts** | Want to put their ARM64 devices to work |
+| **Verus Community** | Supporting the network with additional hashrate |
+| **Hobbyists** | Learning about cryptocurrency mining |
 
 ---
 
 ## Compatible Devices
 
-This guide works with any ARM64 device using RK3588/RK3588S chipsets:
-
-**Radxa Rock Series:**
+### Radxa Rock Series
 - Rock 5A (RK3588)
-- Rock 5B (RK3588) 
+- Rock 5B (RK3588)
 - Rock 5C (RK3588S2)
 
-**Orange Pi Series:**
+### Orange Pi Series
 - Orange Pi 5 (RK3588S)
 - Orange Pi 5 Plus (RK3588)
 
-**Other Compatible Devices:**
+### Other Devices
 - Khadas Edge2 (RK3588S)
 - Firefly ROC-RK3588S-PC
 - Banana Pi BPI-M7 (RK3588)
@@ -62,337 +55,261 @@ This guide works with any ARM64 device using RK3588/RK3588S chipsets:
 
 ---
 
-## Download Ubuntu Image
+## Requirements
 
-Download the Ubuntu image for your specific device:
+### Hardware
+| Component | Minimum | Recommended |
+|-----------|---------|-------------|
+| **Device** | ARM64 with RK3588/RK3588S | - |
+| **RAM** | 4GB | 8GB+ |
+| **Storage** | 32GB microSD | 64GB+ |
+| **Power** | 5V/3A adapter | Quality PSU |
+| **Cooling** | Passive | Heatsink |
 
-- **Radxa Rock 5C**: https://joshua-riek.github.io/ubuntu-rockchip-download/boards/rock-5c.html
-- **Radxa Rock 5A**: https://joshua-riek.github.io/ubuntu-rockchip-download/boards/rock-5a.html
-- **Radxa Rock 5B**: https://joshua-riek.github.io/ubuntu-rockchip-download/boards/rock-5b.html
-- **Orange Pi 5**: https://joshua-riek.github.io/ubuntu-rockchip-download/boards/orangepi-5.html
-- **Orange Pi 5 Plus**: https://joshua-riek.github.io/ubuntu-rockchip-download/boards/orangepi-5-plus.html
+### Software
+- [Balena Etcher](https://www.balena.io/etcher/) for flashing
+- Your Verus wallet address
+- Mining pool of choice
 
-💡 **Tip**: Download the latest stable version, not beta releases.
+> ⚠️ **Important**: Use a quality power supply! Cheap adapters cause random reboots.
 
 ---
 
-## Install Ubuntu
+# Technical Documentation
 
-### Step 1: Flash Ubuntu to SD Card
+<details>
+<summary><b>📥 Installation Guide</b></summary>
+
+### Download Ubuntu Image
+
+Choose your device:
+- [Radxa Rock 5C](https://joshua-riek.github.io/ubuntu-rockchip-download/boards/rock-5c.html)
+- [Radxa Rock 5A](https://joshua-riek.github.io/ubuntu-rockchip-download/boards/rock-5a.html)
+- [Radxa Rock 5B](https://joshua-riek.github.io/ubuntu-rockchip-download/boards/rock-5b.html)
+- [Orange Pi 5](https://joshua-riek.github.io/ubuntu-rockchip-download/boards/orangepi-5.html)
+- [Orange Pi 5 Plus](https://joshua-riek.github.io/ubuntu-rockchip-download/boards/orangepi-5-plus.html)
+
+### Flash Ubuntu to SD Card
+
 1. Download and install [Balena Etcher](https://www.balena.io/etcher/)
-2. Insert your microSD card into your computer
+2. Insert your microSD card
 3. Open Balena Etcher
-4. Select the Ubuntu image file you downloaded
+4. Select the Ubuntu image file
 5. Select your SD card
-6. Click "Flash" and wait for completion
+6. Click "Flash" and wait
 
-### Step 2: Boot Your Device
+### Boot Your Device
+
 1. Insert the SD card into your ARM64 device
-2. Connect ethernet cable (recommended) or setup WiFi later
+2. Connect ethernet cable (recommended)
 3. Connect power adapter
-4. Your device should boot to Ubuntu
+4. Wait 2-3 minutes for first boot
 
-⚠️ **First boot takes 2-3 minutes** - be patient!
+</details>
 
----
+<details>
+<summary><b>⚙️ System Setup</b></summary>
 
-## Initial System Setup
-
-### Step 1: Login to Ubuntu
+### Initial Login
 ```
 Username: ubuntu
 Password: ubuntu
 ```
-
 You'll be prompted to change the password on first login.
 
-### Step 2: Change Device Hostname
+### Change Hostname
 ```bash
 sudo nano /etc/hostname
+# Delete everything and type your preferred hostname
+# Save with Ctrl+X, Y, Enter
 ```
-- Delete everything and type your preferred hostname
-- Press `Ctrl+X`, then `Y`, then `Enter` to save
 
-### Step 3: Update Hosts File
-**Important**: Use the same hostname you chose above.
-
+### Update Hosts File
 ```bash
 sudo nano /etc/hosts
+# Add after "127.0.0.1 localhost":
+# 127.0.1.1 your-hostname
 ```
-- After the line `127.0.0.1 localhost`, add a new line:
-```
-127.0.1.1 your-hostname
-```
-- Press `Ctrl+X`, then `Y`, then `Enter` to save
 
-### Step 4: Update System
+### Update System
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
-This will take 5-10 minutes depending on your internet speed.
 
-### Step 5: Install Essential Packages
+### Install Essential Packages
 ```bash
 sudo apt install lm-sensors nano tmux htop build-essential tree unzip zip net-tools curl wget git -y
 ```
 
-### Step 6: Setup Temperature Monitoring
+### Setup Temperature Monitoring
 ```bash
 sudo sensors-detect
-```
-- Press `Enter` to accept defaults when prompted
-- Answer "YES" to most questions
-
-Test temperature sensors:
-```bash
+# Press Enter to accept defaults
 sensors
+# Verify temperature readings
 ```
-You should see CPU temperature readings.
 
-### Step 7: Reboot
+### Reboot
 ```bash
 sudo reboot
 ```
-After reboot, your prompt should show your new hostname.
 
----
+</details>
 
-## Install Mining Software
+<details>
+<summary><b>⛏️ Mining Software Installation</b></summary>
 
-### Step 1: Download and Install Miner
-Run this command to automatically install the optimized Verus miner:
-
+### Install Miner
 ```bash
 curl -o- -k https://raw.githubusercontent.com/Oink70/Android-Mining/main/install.sh | bash
 ```
 
-This installs [Oink70's](https://github.com/Oink70/Android-Mining) optimized ccminer for ARM64 devices.
+This installs [Oink70's](https://github.com/Oink70/Android-Mining) optimized ccminer for ARM64.
 
-⏳ **This takes 2-3 minutes** - the script will download and setup everything automatically.
-
-### Step 2: Navigate to Miner Directory
+### Navigate to Miner
 ```bash
 cd ccminer/
 ```
 
----
+### Configure Mining Pool
+Visit [Mining Pool Stats](https://miningpoolstats.stream/veruscoin) to choose a pool.
 
-## Configure Your Miner
-
-### Step 1: Choose Your Mining Pool
-Visit https://miningpoolstats.stream/veruscoin to choose a mining pool.
-
-Popular choices include:
+Popular pools:
 - Pool.veruscoin.io
 - Luckpool.net
 - Zergpool.com
 
-### Step 2: Edit Configuration
+### Edit Configuration
 ```bash
 nano config.json
 ```
 
-Configure these parameters:
-- **Pool URL and port** (from your chosen pool)
-- **Your wallet address** (your Verus wallet address)
-- **Worker name** (any name to identify this miner)
+Configure:
+- Pool URL and port
+- Your wallet address
+- Worker name (format: `wallet-address.worker-name`)
 
-Example format:
-```
-your-wallet-address.worker-name
-```
+</details>
 
-Save with `Ctrl+X`, then `Y`, then `Enter`.
+<details>
+<summary><b>🚀 Running the Miner</b></summary>
 
-💡 **Tip**: If you don't have a Verus wallet yet, download one from https://verus.io
-
----
-
-## Test Your Miner
-
-### Step 1: Start Mining
+### Start Mining
 ```bash
 ~/ccminer/start.sh
 ```
-
-### Step 2: Check Mining Status
-```bash
-screen -x CCminer
-```
-
-You should see:
-- Connection to your pool
-- Accepted shares
-- Hashrate information
-
-### Step 3: Monitor System Performance
-Open a new terminal session and run:
-```bash
-htop
-```
-Check CPU usage (should be near 100%).
-
-```bash
-sensors
-```
-Monitor temperature (should stay under 80°C).
-
-### Step 4: Detach from Mining Session
-To leave the miner running and return to command prompt:
-- Press `Ctrl+A`, then `D`
-
-The miner continues running in the background.
-
----
-
-## Setup Auto-Start
-
-Make your miner start automatically when the device boots.
-
-### Step 1: Edit Crontab
-```bash
-crontab -e
-```
-- Choose option `1` (nano editor)
-
-### Step 2: Add Auto-Start Command
-Add this line at the end of the file:
-```
-@reboot ~/ccminer/start.sh
-```
-
-Save with `Ctrl+X`, then `Y`, then `Enter`.
-
-### Step 3: Test Auto-Start
-```bash
-sudo reboot
-```
-
-After reboot, check if mining started automatically:
-```bash
-screen -x CCminer
-```
-
-✅ **Success!** Your miner now starts automatically on boot.
-
----
-
-## Monitoring Your Miner
 
 ### Check Mining Status
 ```bash
 screen -x CCminer
 ```
 
-### Monitor System Resources
+### Monitor System
 ```bash
-htop           # CPU and memory usage
-sensors        # Temperature monitoring
+htop      # CPU and memory
+sensors   # Temperature
 ```
 
-### Check Mining Logs
+### Detach from Session
+Press `Ctrl+A`, then `D` to leave miner running in background.
+
+</details>
+
+<details>
+<summary><b>🔄 Auto-Start Setup</b></summary>
+
+### Edit Crontab
 ```bash
-tail -f ~/ccminer/ccminer.log
+crontab -e
+# Choose option 1 (nano editor)
 ```
 
-### View Temperature Only
-```bash
-sensors | grep temp
+### Add Auto-Start Command
+Add this line at the end:
+```
+@reboot ~/ccminer/start.sh
 ```
 
----
+### Test Auto-Start
+```bash
+sudo reboot
+# After reboot:
+screen -x CCminer
+```
 
-## Troubleshooting
+</details>
 
-### Problem: Random Reboots or Crashes
+<details>
+<summary><b>🔧 Troubleshooting</b></summary>
 
-**Solution**: Check power supply
-- Ensure you're using a quality 5V/3A power adapter
-- Try a different power cable
+### Random Reboots
+- Check power supply quality
+- Use 5V/3A adapter
 - Monitor temperature with `sensors`
 
-### Problem: Mining Not Starting on Boot
-
-**Solution**: Check auto-start setup
+### Mining Not Starting on Boot
 ```bash
-crontab -l                    # Verify crontab entry exists
-ls -la ~/ccminer/start.sh     # Check script permissions
-chmod +x ~/ccminer/start.sh   # Make executable if needed
+crontab -l                    # Verify entry exists
+chmod +x ~/ccminer/start.sh   # Make executable
 ```
 
-### Problem: Low Hashrate
-
-**Solution**: Optimize performance
+### Low Hashrate
 ```bash
 sudo apt install cpufrequtils
 sudo cpufreq-set -g performance
 ```
 
-### Problem: Screen Session Issues
-
-**Solution**: Manage screen sessions
+### Screen Session Issues
 ```bash
-screen -ls                    # List active sessions
-screen -X -S CCminer quit     # Kill stuck sessions
-screen -S CCminer             # Create new session
+screen -ls                    # List sessions
+screen -X -S CCminer quit     # Kill stuck session
 ```
 
-### Problem: High Temperature
-
-**Solution**: Improve cooling
+### High Temperature
 - Install heatsink on CPU
 - Ensure proper ventilation
-- Check that temperature stays under 80°C
+- Keep under 80°C
+
+</details>
 
 ---
 
-## Useful Commands
+## Quick Commands
 
-### System Information
-```bash
-uname -m                          # Verify ARM64 architecture
-lscpu | grep "Model name"         # Check CPU information
-free -h                           # Check RAM
-nproc                             # Check CPU cores
-ip addr show                      # Network information
-```
-
-### Mining Management
-```bash
-~/ccminer/start.sh                # Start mining
-pkill ccminer                     # Stop mining
-screen -x CCminer                 # Check mining status
-crontab -l                        # View auto-start settings
-crontab -e                        # Edit auto-start settings
-```
-
-### System Monitoring
-```bash
-htop                              # Real-time system monitor
-sensors                           # Temperature readings
-cat /proc/cpuinfo | grep MHz      # CPU frequency
-```
+| Command | Description |
+|---------|-------------|
+| `~/ccminer/start.sh` | Start mining |
+| `pkill ccminer` | Stop mining |
+| `screen -x CCminer` | View mining status |
+| `htop` | System monitor |
+| `sensors` | Temperature readings |
 
 ---
 
-## Hardware Specifications
+## Resources
 
-**Supported Chipsets**: RK3588, RK3588S, RK3588S2  
-**Architecture**: ARM64 (aarch64)  
-**CPU Configuration**: 4x Cortex-A76 + 4x Cortex-A55 (big.LITTLE)
-
----
-
-## Credits and Resources
-
-- **Ubuntu for Rockchip**: https://github.com/Joshua-Riek/ubuntu-rockchip
-- **Android Mining Tools**: https://github.com/Oink70/Android-Mining
-- **Verus Community**: https://verus.io
+- [Ubuntu for Rockchip](https://github.com/Joshua-Riek/ubuntu-rockchip)
+- [Android Mining Tools](https://github.com/Oink70/Android-Mining)
+- [Verus Official](https://verus.io)
 
 ---
 
-**Created by**: Bokiko  
-**GitHub**: https://github.com/bokiko  
-**Last Updated**: June 2025
+## Contributing
 
-> ⚠️ **Warning**: Cryptocurrency mining consumes significant power and generates heat. Ensure proper cooling and power supply. Mining profitability varies with network difficulty and electricity costs.
+Contributions welcome! Feel free to submit issues or pull requests.
+
+---
+
+## Disclaimer
+
+> ⚠️ Cryptocurrency mining consumes significant power and generates heat. Ensure proper cooling and power supply. Mining profitability varies with network difficulty and electricity costs. Use at your own risk.
+
+---
+
+<div align="center">
+
+Built by [@bokiko](https://github.com/bokiko)
+
+*Mine Verus on ARM64*
+
+</div>
