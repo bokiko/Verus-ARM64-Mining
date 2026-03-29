@@ -39,7 +39,7 @@ A step-by-step guide to set up **Verus (VRSC)** cryptocurrency mining on ARM64 s
 ## Compatible Devices
 
 ### Radxa Rock Series
-- Rock 5A (RK3588)
+- Rock 5A (RK3588S)
 - Rock 5B (RK3588)
 - Rock 5C (RK3588S2)
 
@@ -116,6 +116,8 @@ Username: ubuntu
 Password: ubuntu
 ```
 You'll be prompted to change the password on first login.
+
+> 🔒 **Security**: Set a strong password and consider disabling SSH password login (`sudo passwd -l ubuntu` after setting up SSH keys) to prevent unauthorized access to your miner.
 
 ### Change Hostname
 ```bash
