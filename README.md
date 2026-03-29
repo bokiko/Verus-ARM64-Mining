@@ -140,7 +140,7 @@ sudo apt update && sudo apt upgrade -y
 
 ### Install Essential Packages
 ```bash
-sudo apt install lm-sensors nano tmux htop build-essential tree unzip zip net-tools curl wget git -y
+sudo apt install lm-sensors nano screen htop build-essential tree unzip zip net-tools curl wget git -y
 ```
 
 ### Setup Temperature Monitoring
