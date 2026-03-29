@@ -161,7 +161,7 @@ sudo reboot
 
 ### Install Miner
 ```bash
-curl -o- -k https://raw.githubusercontent.com/Oink70/Android-Mining/main/install.sh | bash
+curl -o- https://raw.githubusercontent.com/Oink70/Android-Mining/main/install.sh | bash
 ```
 
 This installs [Oink70's](https://github.com/Oink70/Android-Mining) optimized ccminer for ARM64.
