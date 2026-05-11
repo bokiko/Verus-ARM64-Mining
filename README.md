@@ -1,6 +1,6 @@
 <div align="center">
 
-# Verus ARM64 Mining
+# Verus ARM64 Mining (pie setups)
 
 <h3>Complete setup guide for mining Verus (VRSC) on ARM64 single board computers.</h3>
 
